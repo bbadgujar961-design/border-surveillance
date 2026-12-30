@@ -1,0 +1,97 @@
+# =============================================================================
+# EDGE NODE CONFIGURATION
+# File: config/edge_config.yaml
+#
+# All tripwire/zone coordinates are NORMALISED [0.0, 1.0].
+# This makes them resolution-independent -- the same config works for
+# 720p, 1080p, or 4K cameras.
+# =============================================================================
+
+# --- Camera Stream Settings ---
+camera:
+  id: "CAM_01_NORTH_FENCE"
+  rtsp_url: "rtsp://localhost:8554/stream"
+  # Target FPS for processing. Set lower than source FPS to save CPU.
+  # source=30, target=10 means process every 3rd frame.
+  target_fps: 10
+
+# --- Pre-processing ---
+preprocessing:
+  # Rolling frame buffer size.  150 frames = ~5 sec at 30 FPS.
+  buffer_size: 150
+  # CLAHE parameters.
+  clahe_clip_limit: 3.0
+  clahe_tile_size: [8, 8]
+  # Auto-enhance: only apply CLAHE when mean brightness < threshold.
+  auto_enhance: true
+  brightness_threshold: 80
+
+# --- Inference (YOLOv8 + OpenVINO) ---
+inference:
+  # Path to OpenVINO IR model (.xml file).
+  model_path: "models/yolov8n_openvino_int8/yolov8n.xml"
+  # Input resolution for YOLO (width, height).
+  input_size: [640, 640]
+  # Minimum confidence to accept a detection.
+  confidence_threshold: 0.45
+  # NMS IoU threshold.
+  nms_threshold: 0.5
+  # OpenVINO device (CPU, GPU, AUTO).
+  device: "CPU"
+
+# --- Tracking (DeepSORT) ---
+tracking:
+  # Frames to keep a lost track alive before deletion.
+  max_age: 30
+  # Consecutive detections needed to confirm a track.
+  n_init: 3
+  # Maximum IoU distance for association.
+  max_iou_distance: 0.7
+
+# --- Virtual Tripwires ---
+# Normalised coordinates [0.0, 1.0].
+# Example: a horizontal line across the middle of the frame.
+tripwires:
+  - name: "North Perimeter Line"
+    p1: [0.05, 0.5]
+    p2: [0.95, 0.5]
+  - name: "East Fence Gate"
+    p1: [0.7, 0.1]
+    p2: [0.7, 0.9]
+
+# --- Restricted Zones ---
+# Normalised polygon vertices.
+zones:
+  - name: "Restricted Outer Perimeter"
+    vertices:
+      - [0.1, 0.1]
+      - [0.9, 0.1]
+      - [0.9, 0.4]
+      - [0.1, 0.4]
+
+# --- MQTT ---
+mqtt:
+  broker_host: "localhost"
+  broker_port: 1883
+  topic_prefix: "surveillance/alerts"
+  # Set username/password for production Mosquitto.
+  username: null
+  password: null
+  use_tls: false
+
+# --- Threat Engine ---
+threat:
+  # Cooldown per track-id per tripwire (seconds).
+  cooldown_seconds: 10.0
+
+# --- Output ---
+output:
+  # Directory for extracted video clips.
+  clips_dir: "output/clips"
+  # Directory for PDF dossiers.
+  dossiers_dir: "output/dossiers"
+  # Show live preview window (disable on headless edge nodes).
+  show_preview: true
+  # Log level: DEBUG, INFO, WARNING, ERROR.
+  log_level: "INFO"
+  log_file: "logs/edge_node.log"

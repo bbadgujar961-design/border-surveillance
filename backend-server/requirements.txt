@@ -1,0 +1,59 @@
+# =============================================
+# Backend Server Dependencies
+# AI-Based Border Surveillance Platform
+# =============================================
+
+# --- Web Framework ---
+fastapi>=0.115.0              # Async REST API + WebSocket server
+uvicorn[standard]>=0.31.0     # ASGI server for FastAPI
+python-multipart>=0.0.12      # Form data / file upload parsing
+websockets>=13.0              # WebSocket support
+
+# --- Authentication & Security ---
+python-jose[cryptography]>=3.3.0   # JWT token creation & validation
+passlib[argon2]>=1.7.4             # Argon2id password hashing
+argon2-cffi>=23.1.0                # Argon2 bindings
+bcrypt>=4.2.0                      # Fallback password hashing
+
+# --- Database & ORM ---
+sqlalchemy>=2.0.35            # ORM for PostgreSQL / SQLite
+alembic>=1.13.0               # Database migrations
+asyncpg>=0.30.0               # Async PostgreSQL driver
+psycopg2-binary>=2.9.9        # Sync PostgreSQL driver (fallback)
+databases>=0.9.0              # Async database support
+
+# --- MQTT ---
+paho-mqtt>=2.1.0              # Subscribe to edge node MQTT alerts
+aiomqtt>=2.3.0                # Async MQTT client for FastAPI integration
+
+# --- Re-Identification Engine ---
+faiss-cpu>=1.8.0              # Facebook AI Similarity Search (vector DB for Re-ID)
+numpy>=1.26.0
+scipy>=1.14.0                 # Cosine similarity calculations
+
+# --- PDF & Report Generation ---
+reportlab>=4.2.0              # Automated incident PDF dossiers
+
+# --- Object Storage ---
+boto3>=1.35.0                 # S3/MinIO client for storing evidence clips & PDFs
+minio>=7.2.9                  # MinIO Python SDK
+
+# --- Monitoring & Telemetry ---
+prometheus-client>=0.21.0     # Expose metrics for Prometheus scraping
+prometheus-fastapi-instrumentator>=7.0.0  # Auto-instrument FastAPI
+
+# --- Data Validation & Serialization ---
+pydantic>=2.9.0               # Data models & validation
+pydantic-settings>=2.5.0      # Settings management from env vars
+orjson>=3.10.0                # Fast JSON serialization
+
+# --- CORS & Middleware ---
+starlette>=0.40.0             # ASGI utilities (bundled with FastAPI)
+
+# --- Utilities ---
+python-dotenv>=1.0.1          # Environment variable management
+loguru>=0.7.2                 # Structured logging
+httpx>=0.27.0                 # Async HTTP client
+aiofiles>=24.1.0              # Async file operations
+Pillow>=10.4.0                # Image manipulation
+PyYAML>=6.0.2                 # Config file parsing

@@ -1,0 +1,49 @@
+# =============================================================================
+# Edge Node Dependencies
+# AI-Based Border Surveillance Platform
+#
+# Install:  pip install -r requirements.txt
+# =============================================================================
+
+# --- Core Computer Vision & Video ---
+opencv-python-headless>=4.10.0
+opencv-contrib-python-headless>=4.10.0
+
+# --- AI / Deep Learning Inference ---
+ultralytics>=8.3.0            # YOLOv8 + YOLO-Pose models
+onnxruntime>=1.19.0           # ONNX inference runtime (CPU)
+openvino>=2024.4.0            # Intel OpenVINO for INT8 quantized inference on CPUs
+
+# --- Object Tracking (DeepSORT) ---
+deep-sort-realtime>=1.3.2     # DeepSORT with MobileNetV2 embedder
+lap>=0.5.12                   # Linear Assignment Problem solver
+filterpy>=1.4.5               # Kalman filters for tracking
+setuptools<81                 # Required for pkg_resources (DeepSORT dependency)
+
+# --- Image Pre-processing ---
+numpy>=1.26.0
+Pillow>=10.4.0
+scikit-image>=0.24.0          # Advanced image processing (CLAHE, dehazing)
+
+# --- MQTT Messaging ---
+paho-mqtt>=2.1.0              # MQTT client for edge-to-server communication
+
+# --- Pose Estimation & Fatigue Monitor ---
+mediapipe>=0.10.14            # Face mesh / Eye Aspect Ratio for operator fatigue
+
+# --- Video Evidence & Reporting ---
+reportlab>=4.2.0              # PDF dossier generation
+fpdf2>=2.8.0                  # Lightweight PDF generation alternative
+
+# --- Data & Serialization ---
+scipy>=1.14.0                 # Scientific computing (cosine similarity for Re-ID)
+
+# --- Edge Local Database ---
+# SQLite is built-in to Python stdlib
+
+# --- Utilities ---
+PyYAML>=6.0.2                 # Configuration file parsing
+python-dotenv>=1.0.1          # Environment variable management
+loguru>=0.7.2                 # Structured logging
+psutil>=6.0.0                 # System resource monitoring (CPU, RAM)
+tqdm>=4.66.0                  # Progress bars for model downloads
