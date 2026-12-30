@@ -1,13 +1,3 @@
-"""
-=============================================================================
-COMPLETE INTEGRATION GUIDE
-File: README.md (project root)
-
-Border Surveillance AI Platform - Complete System
-Edge AI → MQTT → Backend → WebSocket → Dashboard
-=============================================================================
-"""
-
 # Border Surveillance AI Platform
 
 **Smart India Hackathon 2026 - Problem Statement ID: SIH26187**
@@ -337,7 +327,7 @@ wscat -c ws://localhost:8000/ws/alerts
 **Ministry of Home Affairs (MHA)**  
 **Problem Statement: SIH26187**
 
-**Built by:** [Your Team Name]  
+**Built by:** Bhavesh Badgujar  
 **Date:** September 2026
 
 ---
