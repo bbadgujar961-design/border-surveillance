@@ -80,3 +80,9 @@ tmp/
 
 # Test footage
 edge-node/test_footage/*.mp4
+
+# Frontend media / model weights
+frontend-ui/public/videos/
+frontend-ui/public/models/
+*.mp4
+
